@@ -43,7 +43,7 @@ export default function MagazinePage() {
               </div></a>
               <p className="text-[9px] tracking-[0.2em] uppercase text-mthr-dim mb-3">Two Volumes</p>
               <div className="flex flex-wrap gap-3 justify-center">
-                <a href="/read" className="inline-block text-[10px] tracking-[0.16em] uppercase font-medium px-7 py-3 bg-mthr-black text-white hover:opacity-80 transition-opacity rounded-sm">Read free →</a>
+                <a href="/read" className="inline-block text-[10px] tracking-[0.16em] uppercase font-medium px-7 py-3 bg-mthr-black text-white hover:opacity-80 transition-opacity rounded-sm">Read free + download pdf →</a>
                 <a href="https://www.magcloud.com/browse/issue/3445022?__r=8718597" target="_blank" rel="noopener noreferrer" className="inline-block text-[10px] tracking-[0.16em] uppercase font-medium px-7 py-3 border border-mthr-black text-mthr-black hover:bg-mthr-black hover:text-white transition-colors rounded-sm">Order a print →</a>
               </div>
             </div>
