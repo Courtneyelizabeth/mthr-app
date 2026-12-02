@@ -131,7 +131,7 @@ export default function ExploreClient({
             <p className="font-cormorant italic text-[15px] text-mthr-black mb-2">{new Date() >= new Date('2026-11-24T00:00:00-07:00') ? 'now available' : 'available tuesday 11/24'} — 2 volumes.</p>
             <div className="flex gap-4 mb-6">
               <a href="/read" className="inline-block text-[9px] tracking-[0.14em] uppercase text-mthr-mid border-b border-[#D0CCC6] hover:text-mthr-black hover:border-mthr-black transition-colors pb-px">
-                read free + free pdf →
+                read free →
               </a>
               <a href="https://www.magcloud.com/browse/issue/3445022?__r=8718597" target="_blank" rel="noopener noreferrer" className="inline-block text-[9px] tracking-[0.14em] uppercase text-mthr-mid border-b border-[#D0CCC6] hover:text-mthr-black hover:border-mthr-black transition-colors pb-px">
                 order a print →
