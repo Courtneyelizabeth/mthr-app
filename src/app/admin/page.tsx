@@ -63,7 +63,7 @@ export default function AdminPage() {
 
   const updateStatus = async (id: string, status: string) => {
     setUpdating(id)
-    await (supabase.from('submissions') as any).update({ status }).eq('id', id)
+    await (supabase.from('submissions') as any).update(status === 'featured' || status === 'approved' ? { status, approved_at: new Date().toISOString() } : { status }).eq('id', id)
     fetch('/api/revalidate', { method: 'POST' }).catch(() => {})
 
     // Send status email for approved and featured

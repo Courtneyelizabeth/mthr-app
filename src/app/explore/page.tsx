@@ -14,7 +14,7 @@ export default async function ExplorePage() {
     .select(`
       id, title, location_name, location_country, location_state,
       subjects, instagram_handle, cover_image, images,
-      category, status, created_at, quarter_featured, moods,
+      category, status, created_at, approved_at, quarter_featured, moods,
       profiles:photographer_id (id, full_name, username, avatar_url, instagram)
     `)
     .eq('submission_type', 'app')
@@ -29,7 +29,7 @@ export default async function ExplorePage() {
     .select(`
       id, title, location_name, location_country, location_state,
       subjects, instagram_handle, cover_image, images,
-      category, status, created_at, quarter_featured, moods,
+      category, status, created_at, approved_at, quarter_featured, moods,
       profiles:photographer_id (id, full_name, username, avatar_url, instagram)
     `)
     .eq('submission_type', 'app')
@@ -40,17 +40,15 @@ export default async function ExplorePage() {
   const featuredList: any[] = submissions ?? []
   const approvedList: any[] = approvedData ?? []
 
-  // 1) first 15 spots: featured photos, always
-  const top: any[] = featuredList.slice(0, 15)
-  const placed = new Set(top.map((s: any) => s.id))
-
-  // 2) next: newest 50 photos from the last 5 days (featured or approved)
+  // newest approved/featured in the last 5 days go on top, featured first, newest approval first
+  const when = (s: any) => new Date(s.approved_at ?? s.created_at).getTime()
   const cutoff = Date.now() - 5 * 24 * 60 * 60 * 1000
   const fresh: any[] = [...featuredList, ...approvedList]
-    .filter((s: any) => !placed.has(s.id) && new Date(s.created_at).getTime() >= cutoff)
-    .sort((x: any, y: any) => new Date(y.created_at).getTime() - new Date(x.created_at).getTime())
+    .filter((s: any) => when(s) >= cutoff)
+    .sort((x: any, y: any) => (Number(y.status === 'featured') - Number(x.status === 'featured')) || (when(y) - when(x)))
     .slice(0, 50)
-  fresh.forEach((s: any) => placed.add(s.id))
+  const placed = new Set(fresh.map((s: any) => s.id))
+  const top: any[] = []
 
   // 3) then the rest: featured, with approved speckled in 1 per 4
   const restFeatured = featuredList.filter((s: any) => !placed.has(s.id))
