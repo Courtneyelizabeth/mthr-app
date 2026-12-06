@@ -39,13 +39,29 @@ export default async function ExplorePage() {
 
   const featuredList: any[] = submissions ?? []
   const approvedList: any[] = approvedData ?? []
-  const allSubmissions: any[] = []
+
+  // 1) first 15 spots: featured photos, always
+  const top: any[] = featuredList.slice(0, 15)
+  const placed = new Set(top.map((s: any) => s.id))
+
+  // 2) next: newest 50 photos from the last 5 days (featured or approved)
+  const cutoff = Date.now() - 5 * 24 * 60 * 60 * 1000
+  const fresh: any[] = [...featuredList, ...approvedList]
+    .filter((s: any) => !placed.has(s.id) && new Date(s.created_at).getTime() >= cutoff)
+    .sort((x: any, y: any) => new Date(y.created_at).getTime() - new Date(x.created_at).getTime())
+    .slice(0, 50)
+  fresh.forEach((s: any) => placed.add(s.id))
+
+  // 3) then the rest: featured, with approved speckled in 1 per 4
+  const restFeatured = featuredList.filter((s: any) => !placed.has(s.id))
+  const restApproved = approvedList.filter((s: any) => !placed.has(s.id))
+  const allSubmissions: any[] = [...top, ...fresh]
   let ai = 0
-  featuredList.forEach((s: any, i: number) => {
+  restFeatured.forEach((s: any, i: number) => {
     allSubmissions.push(s)
-    if ((i + 1) % 4 === 0 && ai < approvedList.length) allSubmissions.push(approvedList[ai++])
+    if ((i + 1) % 4 === 0 && ai < restApproved.length) allSubmissions.push(restApproved[ai++])
   })
-  allSubmissions.push(...approvedList.slice(ai))
+  allSubmissions.push(...restApproved.slice(ai))
 
   // Get unique states for location filter
   const { data: locationData } = await supabase
