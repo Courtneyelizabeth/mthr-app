@@ -76,7 +76,7 @@ export async function POST(request: Request) {
             <p style="font-size: 13px; color: #8A8680; margin: 0 0 28px;">${location}</p>
             <p style="font-size: 13px; color: #8A8680; line-height: 1.8; margin: 0 0 28px;">our team reviews every submission carefully. if your work is selected you'll hear from us within 7 days. in the meantime, explore the community at <a href="https://mthrmag.com" style="color: #1A1814;">mthrmag.com</a>.</p>
             <hr style="border: none; border-top: 1px solid #E8E4DE; margin: 0 0 24px;" />
-            <p style="font-size: 11px; color: #C0BCB6; letter-spacing: 0.1em; text-transform: uppercase; margin: 0;">where real life is the story. · mthrmag.com</p>
+            <p style="font-size: 11px; color: #C0BCB6; letter-spacing: 0.1em; text-transform: uppercase; margin: 0;">mothers, seen. · mthrmag.com</p>
           </div>
         `,
       }),
@@ -182,7 +182,7 @@ export async function POST(request: Request) {
             ${cta}
             ${badgesHtml}
             <hr style="border: none; border-top: 1px solid #E8E4DE; margin: 0 0 20px;" />
-            <p style="font-size: 11px; color: #C0BCB6; letter-spacing: 0.1em; text-transform: uppercase; font-family: sans-serif; margin: 0;">where real life is the story. &middot; mthrmag.com</p>
+            <p style="font-size: 11px; color: #C0BCB6; letter-spacing: 0.1em; text-transform: uppercase; font-family: sans-serif; margin: 0;">mothers, seen. &middot; mthrmag.com</p>
           </div>
         `,
       }),
@@ -278,7 +278,7 @@ export async function POST(request: Request) {
             ${cta}
             ${badgesHtml}
             <hr style="border: none; border-top: 1px solid #E8E4DE; margin: 0 0 20px;" />
-            <p style="font-size: 11px; color: #C0BCB6; letter-spacing: 0.1em; text-transform: uppercase; font-family: sans-serif; margin: 0;">where real life is the story. &middot; mthrmag.com</p>
+            <p style="font-size: 11px; color: #C0BCB6; letter-spacing: 0.1em; text-transform: uppercase; font-family: sans-serif; margin: 0;">mothers, seen. &middot; mthrmag.com</p>
           </div>
         `,
       }),

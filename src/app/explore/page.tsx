@@ -51,8 +51,27 @@ export default async function ExplorePage() {
   const top: any[] = []
 
   // 3) then the rest: featured, with approved speckled in 1 per 4
-  const restFeatured = featuredList.filter((s: any) => !placed.has(s.id))
-  const restApproved = approvedList.filter((s: any) => !placed.has(s.id))
+  // reshuffle the rest once a day (same order all day, new order tomorrow)
+  const day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Denver' })
+  let seed = 0
+  for (const ch of day) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0
+  const rand = () => {
+    seed = (seed + 0x6d2b79f5) >>> 0
+    let t = seed
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+  const shuffle = (arr: any[]) => {
+    const a = [...arr]
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1))
+      ;[a[i], a[j]] = [a[j], a[i]]
+    }
+    return a
+  }
+  const restFeatured = shuffle(featuredList.filter((s: any) => !placed.has(s.id)))
+  const restApproved = shuffle(approvedList.filter((s: any) => !placed.has(s.id)))
   const allSubmissions: any[] = [...top, ...fresh]
   let ai = 0
   restFeatured.forEach((s: any, i: number) => {

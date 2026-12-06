@@ -7,7 +7,7 @@ export default function Footer() {
         <div>
           <span className="font-cormorant font-light text-[24px] leading-none text-mthr-black tracking-[-0.02em]">MTHR<span className="text-[18px]">.</span></span>
           <p className="text-[10px] tracking-[0.14em] uppercase text-mthr-mid mt-1">
-            Where real life is the story.
+            mothers, seen.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

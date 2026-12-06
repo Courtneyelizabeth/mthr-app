@@ -26,11 +26,11 @@ const bebasNeue = Bebas_Neue({
 })
 
 export const metadata: Metadata = {
-  title: 'MTHR Magazine — Where real life is the story.',
+  title: 'MTHR Magazine — mothers, seen.',
   description: 'A community for photographers. Share your work, discover beautiful places, and get featured in MTHR Magazine.',
   openGraph: {
     title: 'MTHR Magazine',
-    description: 'Where real life is the story.',
+    description: 'mothers, seen.',
     type: 'website',
   },
 }

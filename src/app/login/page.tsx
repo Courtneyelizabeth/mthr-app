@@ -36,7 +36,7 @@ function LoginForm() {
             MTHR
           </Link>
           <p className="font-cormorant italic font-light text-[18px] text-white/75">
-            where real life is the story.
+            mothers, seen.
           </p>
         </div>
       </div>

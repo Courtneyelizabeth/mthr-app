@@ -28,7 +28,7 @@ export default function ThankYouPage() {
             </Link>
           </div>
           <p className="mt-10 text-[10px] tracking-[0.14em] uppercase text-mthr-dim">
-            where real life is the story. · mthrmag.com
+            mothers, seen. · mthrmag.com
           </p>
         </div>
       </main>
