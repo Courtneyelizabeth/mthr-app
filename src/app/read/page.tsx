@@ -24,8 +24,8 @@ export default function ReadIndex() {
       </div>
       {DL && (
         <div className="mt-10 flex flex-wrap gap-3 items-center">
-          <BuyButton item="vol1" label="download vol 1 · $7.99" />
-          <BuyButton item="vol2" label="download vol 2 · $7.99" />
+          <BuyButton item="vol1" label="download vol 1 · $9.99" />
+          <BuyButton item="vol2" label="download vol 2 · $9.99" />
           <BuyButton item="bundle" label="both volumes · $15" />
         </div>
       )}
