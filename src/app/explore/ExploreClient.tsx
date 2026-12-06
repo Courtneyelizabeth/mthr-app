@@ -113,16 +113,16 @@ export default function ExploreClient({
     <div>
       {/* HERO — editorial text + portrait magazine cover */}
       <div className="bg-[#F5F2EE] border-b border-[#E8E4DE] px-8 py-10 md:px-16 md:py-14">
-        <p className="text-[9px] tracking-[0.22em] uppercase text-mthr-mid mb-6">motherhood photography. elevated.</p>
+        <p className="text-[9px] tracking-[0.22em] uppercase text-mthr-mid mb-6">family photography, in print.</p>
         <div className="flex flex-col md:flex-row gap-10 md:gap-20 items-start max-w-5xl">
 
           {/* Left — text */}
           <div className="flex-1">
             <p className="font-cormorant italic font-light text-[42px] md:text-[58px] leading-[1.0] text-mthr-black mb-4">
-              where real life<br />is the story.
+              mothers, seen.
             </p>
             <p className="text-[12px] text-mthr-mid leading-[1.8] mb-8">
-              a home for the photographers who find beauty in the ordinary.
+              for the photographers who witness a life.
             </p>
 
             <div className="w-8 h-px bg-[#D0CCC6] mb-5" />
